@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+
+<title>FBI Wanted</title>
+</head>
+
+<body>
+
+<div id="app" class="container mt-4">
+
+<h2>FBI Wanted List</h2>
+
+<button class="btn btn-primary mb-3" @click="getWanted">
+Load Wanted List
+</button>
+
+<div v-if="error" class="text-danger">
+{{error}}
+</div>
+
+<table v-if="wanted.length" class="table table-striped">
+<tr>
+<th>Photo</th>
+<th>Name</th>
+<th>Description</th>
+<th>Status</th>
+</tr>
+
+<tr v-for="person in wanted" :key="person.uid">
+<td>
+  <img
+    v-if="getPersonImage(person)"
+    :src="getPersonImage(person)"
+    :alt="`Photo of ${person.title}`"
+    class="img-thumbnail"
+    style="max-width: 120px; height: auto;"
+  />
+</td>
+<td>{{person.title}}</td>
+<td>{{person.description}}</td>
+<td>{{person.status}}</td>
+</tr>
+
+</table>
+
+</div>
+
+<script src="index.js"></script>
+
+</body>
+</html>
